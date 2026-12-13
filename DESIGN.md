@@ -46,6 +46,13 @@ The user must say "wow, is it really like this?". So every scene compares with T
 - Every lesson ends with sentence building: the user makes 1-2 real sentences from tiles (subject + verb + case word), so grammar turns into speaking.
 - Etymology and structure shown as "math": formulas like `genitiv + s = içinde`, `-s + t = -st`, with strong, short animations.
 
+## Turkish bridge cards ("Türkçede de var!")
+A special card type, shown whenever Turkish shares something with Estonian. Three kinds:
+1. **Same rule:** case suffixes, singular after numbers, `mul on` = `bende var`, no gender, no articles, `-mata` = `-meden`, `-vat` = `-miş`, postpositions.
+2. **Same suffix idea:** `-ja` = `-ci` (`õpetaja` = teacher), `-mine` = `-me/-ma` (`lugemine` = `okuma`), `-tu` = `-siz` (`töötu` = `işsiz`), `-lik` sounds like `-lik` but makes adjectives (`sõbralik` = friendly): say "same sound, other job".
+3. **Same word, same history:** words that went from Turkish into Estonian (via German, Russian or French): `kohv` < `kahve`, `jogurt` < `yoğurt`, `kiosk` < `köşk`, `diivan` < `divan`, `tulp` < `tülbent`. Shared roots: `suhkur` / `şeker` (Persian shakar), `tomat` / `domates`, `pank` / `banka`, `kino` / `sinema` (Greek kinema). Fun contrast: `tee` and `çay` both come from Chinese, by sea and by land.
+Etymology claims must be the commonly cited ones; mark uncertain ones or leave them out.
+
 ## UX test plan (run in a fresh session)
 Start one review agent with this brief:
 - Serve the app (`python3 -m http.server`), open it in headless Chrome at 390x844 and 1280x800.
