@@ -228,6 +228,16 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") goPrev();
 });
 
+// ---------- version and update notice ----------
+// Bump APP_VERSION and VERSION in sw.js together on every release.
+const APP_VERSION = "v3 · 14.12.2026";
+$("ver").textContent = "Sürüm: " + APP_VERSION;
+if ("serviceWorker" in navigator) {
+  const had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) $("upd").hidden = false; });
+}
+$("updb").addEventListener("click", () => location.reload());
+
 // ---------- install (PWA) ----------
 let deferred = null;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("inst").hidden = false; });

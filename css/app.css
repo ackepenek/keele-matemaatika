@@ -103,3 +103,4 @@ button:focus-visible,.et:focus-visible,.rs:focus-visible{outline:3px solid #ffb4
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}svg.dg .ar{stroke-dashoffset:0}}
 .chips[hidden]{display:none}
 .chips{scroll-padding-inline:16px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:16px;background:#101318;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3);font-weight:600;z-index:10;width:max-content;max-width:calc(100% - 32px)}.toast[hidden]{display:none}.toast .b{min-height:44px;padding:0 16px;font-size:16px}
