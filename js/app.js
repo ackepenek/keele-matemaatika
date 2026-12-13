@@ -24,7 +24,7 @@ const hasTTS = "speechSynthesis" in window;
 const loadV = () => {
   if (!hasTTS) { $("vo").textContent = "Bu tarayıcıda ses yok."; return; }
   voice = speechSynthesis.getVoices().find(v => /^et/i.test(v.lang)) || null;
-  $("vo").textContent = voice ? "Ses: " + voice.name + ". Mavi kutulara dokun." : "Bu cihazda Estonca ses yok. Edge'de dene.";
+  $("vo").textContent = voice ? "· mavi kutuya dokun, dinle" : "· bu cihazda Estonca ses yok";
 };
 if (hasTTS) speechSynthesis.onvoiceschanged = loadV;
 const say = t => {
@@ -52,7 +52,7 @@ const sceneHTML = s => {
   let h = `<h3>${esc(s.h)}</h3>`;
   if (s.k === "eq") h += `<div class="rows">${s.rows.map((r, i) => {
     const arrow = r[1] === "→";
-    return `<div class="row" style="--i:${i}"><span class="tile">${esc(r[0])}</span><span class="op">${arrow ? "→" : "+"}</span>${arrow ? "" : `<span class="tile sx">${esc(r[1])}</span><span class="op">=</span>`}<span class="tile rs" tabindex="0" data-say="${esc(r[2])}">${esc(r[2])}</span><span class="tr">${mark(r[3])}</span></div>`;
+    return `<div class="row" style="--i:${i}"><div class="eqn"><span class="tile">${esc(r[0])}</span><span class="op">${arrow ? "→" : "+"}</span>${arrow ? "" : `<span class="tile sx">${esc(r[1])}</span><span class="op">=</span>`}<span class="tile rs" tabindex="0" data-say="${esc(r[2])}">${esc(r[2])}</span></div><span class="tr">${mark(r[3])}</span></div>`;
   }).join("")}</div>`;
   if (s.k === "txt") h += `<div class="big et" tabindex="0" data-say="${esc(s.big)}">${esc(s.big)}</div>`;
   if (s.k === "dir") h += dir(s.mode);
@@ -67,7 +67,7 @@ const buildHTML = step => {
   let h = `<span class="tag">Kendin kur</span><h3>${esc(b.h)}</h3><p class="note">Parçalara sırayla dokun.</p>`;
   h += `<div class="slot ${res === true ? "y" : res === false ? "n" : ""}">${picked.map((i, pos) => `<span class="tile ${pos ? "sx" : ""}" style="--i:0">${esc(step.pool[i])}</span>`).join("")}</div>`;
   h += `<div class="pool">${step.pool.map((t, i) => `<button class="tile" data-t="${i}" ${used.has(i) || res !== undefined ? "disabled" : ""}>${esc(t)}</button>`).join("")}</div>`;
-  if (res === undefined) h += `<div><button class="b" data-act="undo" ${picked.length ? "" : "disabled"}>Sil</button></div>`;
+  if (res === undefined) h += `<button class="lnk" data-act="undo" ${picked.length ? "" : "disabled"}>Son parçayı sil</button>`;
   else {
     const word = b.ans.join("");
     h += `<p class="why">${res ? "Harika! " : "Doğrusu: "}<span class="et" tabindex="0" data-say="${esc(word)}">${esc(b.ans.join(" + "))} = <b>${esc(word)}</b></span></p>`;
@@ -116,11 +116,12 @@ const reviewSteps = w => {
 };
 
 // ---------- render ----------
+let dx = 0;
 const render = () => {
   const w = WEEKS[wk], step = steps[st], total = steps.length;
   const title = day === "review" ? `${wk}. hafta: tekrar günü` : `${wk}. hafta, ${day + 1}. gün: ${w.lessons[day].t}`;
   $("lt").textContent = title;
-  $("lm").textContent = `yaklaşık 10 dk · adım ${st + 1} / ${total}`;
+  $("lm").textContent = `~10 dk · adım ${st + 1} / ${total}`;
   $("pb").style.width = ((st + 1) / total * 100) + "%";
   let h = "";
   if (step.k === "scene") h = sceneHTML(step.s);
@@ -137,7 +138,9 @@ const render = () => {
       h += `<p class="note">${nx ? "Yarın: " + esc(nx.t) : "Sırada: bu haftanın tekrar günü."}</p>`;
     } else h += `<p class="note">Yanlış yaptığın sorular, sonraki derslerin ısınma bölümünde tekrar gelecek.</p>`;
   }
-  $("sc").innerHTML = h;
+  const sc = $("sc");
+  sc.innerHTML = h;
+  if (dx) { sc.style.setProperty("--dx", dx * 24 + "px"); sc.classList.remove("go"); void sc.offsetWidth; sc.classList.add("go"); $("vLesson").scrollTop = 0; dx = 0; }
   $("prev").disabled = st === 0;
   $("next").textContent = st >= total - 1 ? "Sonraki gün" : "İleri";
   $("next").disabled = (step.k === "quiz" && step.a === undefined) || (step.k === "build" && step.res === undefined);
@@ -152,15 +155,16 @@ const renderDays = () => {
   $("days").innerHTML = w.lessons.map((l, i) => `<button data-d="${i}" class="${i === day ? "on" : ""} ${P.done.includes(l.id) ? "done" : ""}" aria-label="${i + 1}. gün">${i + 1}</button>`).join("")
     + `<button data-d="review" class="${day === "review" ? "on" : ""}">Tekrar</button>`;
 };
+const showOn = id => { const b = $(id).querySelector(".on"); if (b) b.scrollIntoView({ block: "nearest", inline: "center" }); };
 const renderMap = () => {
   $("months").innerHTML = CUR.months.map(m => `<div class="mo"><h3>${esc(m.t)}</h3><div class="lv">Seviye: ${esc(m.lv)}</div>${
-    CUR.weeks.filter(x => x.m === m.n).map(x => `<div class="wk ${WEEKS[x.n] ? "ready" : ""}"><b>${x.n}. hf</b><div>${esc(x.t)}${WEEKS[x.n] ? `<small>Hazır: ${WEEKS[x.n].lessons.length} ders + tekrar</small>` : ""}</div></div>`).join("")}</div>`).join("");
+    CUR.weeks.filter(x => x.m === m.n).map(x => `<div class="wk ${WEEKS[x.n] ? "ready" : ""}" ${WEEKS[x.n] ? `data-w="${x.n}" role="button" tabindex="0"` : ""}><b>${x.n}. hf</b><div>${esc(x.t)}${WEEKS[x.n] ? `<small>Hazır: ${WEEKS[x.n].lessons.length} ders + tekrar</small>` : ""}</div></div>`).join("")}</div>`).join("");
 };
 
 const open = (w, d) => {
   wk = w; day = d; st = 0;
   steps = d === "review" ? reviewSteps(WEEKS[w]) : lessonSteps(WEEKS[w].lessons[d]);
-  renderWeeks(); renderDays(); render();
+  dx = 1; showView("lesson"); renderWeeks(); renderDays(); render(); showOn("weeks"); showOn("days");
 };
 const nextLesson = () => {
   const ws = Object.keys(WEEKS).map(Number).sort((a, b) => a - b);
@@ -171,13 +175,36 @@ const nextLesson = () => {
 // ---------- events ----------
 $("weeks").addEventListener("click", e => { const b = e.target.closest("button"); if (b) open(+b.dataset.w, 0); });
 $("days").addEventListener("click", e => { const b = e.target.closest("button"); if (b) open(wk, b.dataset.d === "review" ? "review" : +b.dataset.d); });
-$("prev").addEventListener("click", () => { if (st > 0) { st--; render(); } });
-$("next").addEventListener("click", () => { if (st < steps.length - 1) { st++; render(); } else nextLesson(); });
+const goPrev = () => { if (st > 0) { st--; dx = -1; render(); } };
+const goNext = () => { if ($("next").disabled) return; if (st < steps.length - 1) { st++; dx = 1; render(); } else nextLesson(); };
+$("prev").addEventListener("click", goPrev);
+$("next").addEventListener("click", goNext);
+const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+
+// views: lesson / map
+const showView = v => {
+  const map = v === "map";
+  $("vMap").hidden = !map; $("vLesson").hidden = map; $("ctl").hidden = map;
+  $("weeks").hidden = map; $("days").hidden = map;
+  $("mapb").setAttribute("aria-pressed", map); $("mapb").textContent = map ? "Derse dön" : "Harita";
+};
+$("mapb").addEventListener("click", () => showView($("vMap").hidden ? "map" : "lesson"));
+$("months").addEventListener("click", e => { const w = e.target.closest("[data-w]"); if (w) open(+w.dataset.w, 0); });
+
+// swipe left / right on the lesson
+let tx = null, ty = 0;
+$("vLesson").addEventListener("touchstart", e => { if (e.target.closest(".pool,.opts")) { tx = null; return; } tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+$("vLesson").addEventListener("touchend", e => {
+  if (tx === null) return;
+  const ddx = e.changedTouches[0].clientX - tx, ddy = e.changedTouches[0].clientY - ty; tx = null;
+  if (Math.abs(ddx) > 70 && Math.abs(ddx) > Math.abs(ddy) * 1.5) ddx < 0 ? goNext() : goPrev();
+}, { passive: true });
 $("sc").addEventListener("click", e => {
   const step = steps[st];
   const o = e.target.closest("button[data-o]");
   if (o && step.a === undefined) {
     step.a = +o.dataset.o;
+    buzz(step.a === step.q.a ? 15 : [40, 60, 40]);
     if (step.a !== step.q.a) P.wrong[step.key] = (P.wrong[step.key] || 0) + 1;
     else if (P.wrong[step.key]) { P.wrong[step.key]--; if (!P.wrong[step.key]) delete P.wrong[step.key]; }
     save(); render(); return;
@@ -187,7 +214,7 @@ $("sc").addEventListener("click", e => {
     step.picked.push(+t.dataset.t);
     if (step.picked.length === step.s.ans.length) {
       step.res = step.picked.map(i => step.pool[i]).join("|") === step.s.ans.join("|");
-      if (step.res) say(step.s.ans.join(""));
+      if (step.res) say(step.s.ans.join("")); buzz(step.res ? 15 : [40, 60, 40]);
     }
     render(); return;
   }
@@ -197,8 +224,8 @@ $("sc").addEventListener("click", e => {
 $("sc").addEventListener("keydown", e => { if (e.key === "Enter") { const t = e.target.closest("[data-say]"); if (t) say(t.dataset.say); } });
 document.addEventListener("keydown", e => {
   if (e.target.closest("button,input")) return;
-  if (e.key === "ArrowRight" && !$("next").disabled) $("next").click();
-  if (e.key === "ArrowLeft") $("prev").click();
+  if (e.key === "ArrowRight") goNext();
+  if (e.key === "ArrowLeft") goPrev();
 });
 
 // ---------- install (PWA) ----------

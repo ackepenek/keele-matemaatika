@@ -6,6 +6,10 @@
 <title>Estoncanın matematiği</title>
 <meta name="description" content="Günde 10 dakika: Estonca gramerini bir sistem olarak, animasyonlarla öğren. A1'den B2'ye 26 hafta.">
 <meta name="theme-color" content="#0072ce">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Keele mat">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -14,37 +18,39 @@
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<header class="band">
- <div class="wrap">
-  <div class="top">
-   <div>
-    <h1>Estoncanın matematiği</h1>
-    <p>Günde 10 dakika. Her gün bir "aaa, böyleymiş!" anı. Mavi kutulara dokun, Estonca sesini dinle.</p>
-   </div>
-   <button class="b inst" id="inst" hidden>Uygulamayı yükle</button>
+<div class="app">
+ <header class="hd">
+  <div class="hrow">
+   <h1>Estoncanın matematiği</h1>
+   <button class="hb" id="inst" hidden>Yükle</button>
+   <button class="hb" id="mapb" aria-pressed="false">Harita</button>
   </div>
-  <nav class="weeks" id="weeks" aria-label="Haftalar"></nav>
-  <div class="days" id="days" aria-label="Günler"></div>
-  <section class="stage" aria-live="polite">
-   <div class="shead"><h2 id="lt">Yükleniyor…</h2><span class="meta" id="lm"></span></div>
-   <div class="bar"><i id="pb"></i></div>
-   <div class="scene" id="sc"></div>
-   <div class="ctl">
-    <span class="voice" id="vo"></span>
-    <div><button class="b" id="prev">Geri</button><button class="b pri" id="next">İleri</button></div>
-   </div>
-  </section>
- </div>
-</header>
+  <nav class="chips" id="weeks" aria-label="Haftalar"></nav>
+  <nav class="chips" id="days" aria-label="Günler"></nav>
+  <div class="bar"><i id="pb"></i></div>
+ </header>
 
-<section class="band map">
- <div class="wrap">
-  <h2>6 aylık harita: A1'den B2'ye dilin sistemi</h2>
-  <p class="note">Sadece gramer ve kelime yapısı. Kırmızı haftalar hazır. Diğerleri sırayla eklenecek.</p>
-  <div class="months" id="months"></div>
- </div>
-</section>
-<footer class="band"><div class="wrap">Estonca örnekler dikkatle hazırlandı, ama bir öğretmenle veya Keeletee ile kontrol etmen iyi olur. Ses, cihazın Estonca sesini kullanır (Microsoft Edge'de ve çoğu Android cihazda var). İlerlemen bu cihazda saklanır.</div></footer>
+ <main class="main" id="vLesson" aria-live="polite">
+  <div class="inner">
+   <div class="shead"><h2 id="lt">Yükleniyor…</h2><span class="meta"><span id="lm"></span> <span id="vo"></span></span></div>
+   <div class="scene" id="sc"></div>
+  </div>
+ </main>
+
+ <main class="main" id="vMap" hidden>
+  <div class="inner map">
+   <h2>6 aylık harita</h2>
+   <p class="note">A1'den B2'ye dilin sistemi. Kırmızı haftalar hazır, diğerleri sırayla eklenecek.</p>
+   <div class="months" id="months"></div>
+   <p class="note small">Estonca örnekler dikkatle hazırlandı, ama bir öğretmenle veya Keeletee ile kontrol etmen iyi olur. Ses, cihazın Estonca sesini kullanır (Edge'de ve çoğu Android cihazda var). İlerlemen bu cihazda saklanır.</p>
+  </div>
+ </main>
+
+ <footer class="ft" id="ctl">
+  <button class="b" id="prev" aria-label="Geri">‹</button>
+  <button class="b pri" id="next">İleri</button>
+ </footer>
+</div>
 <script src="js/app.js"></script>
 </body>
 </html>
