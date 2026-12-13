@@ -1,0 +1,38 @@
+{
+  "months": [
+    {"n": 1, "t": "1. ay: Temel mimari", "lv": "A1"},
+    {"n": 2, "t": "2. ay: Haller tamam", "lv": "A2"},
+    {"n": 3, "t": "3. ay: Cümle mantığı", "lv": "A2 → B1"},
+    {"n": 4, "t": "4. ay: Kipler", "lv": "B1"},
+    {"n": 5, "t": "5. ay: Kelime üretme", "lv": "B1 → B2"},
+    {"n": 6, "t": "6. ay: İleri sistem", "lv": "B2"}
+  ],
+  "weeks": [
+    {"n": 1, "m": 1, "t": "Eklerin mantığı: yer halleri, genitiv, partitiv, fiil makinesi", "file": "w01.json"},
+    {"n": 2, "m": 1, "t": "İsim tipleri: 3 formu tahmin etme ipuçları", "file": null},
+    {"n": 3, "m": 1, "t": "Çoğul: -d, -de / -te, i-çoğulu", "file": null},
+    {"n": 4, "m": 1, "t": "Ses değişimi: kk → k, k → g, kaybolan harfler", "file": null},
+    {"n": 5, "m": 2, "t": "Kalan haller: -ks (olmak), -ni (-e kadar), -na (olarak)", "file": null},
+    {"n": 6, "m": 2, "t": "Geçmiş zaman: -si ve -i", "file": null},
+    {"n": 7, "m": 2, "t": "olen käinud: tamamlanmış zaman", "file": null},
+    {"n": 8, "m": 2, "t": "Emir kipi: tule! tulge! ära tule!", "file": null},
+    {"n": 9, "m": 3, "t": "Partitiv derinleşme: nesne kuralı", "file": null},
+    {"n": 10, "m": 3, "t": "Olumsuzluk sistemi: ei, ära, pole, ilma", "file": null},
+    {"n": 11, "m": 3, "t": "Edatlar: maja ees = evin önünde (Türkçe ile birebir)", "file": null},
+    {"n": 12, "m": 3, "t": "Tekrar ve mini sınav", "file": null},
+    {"n": 13, "m": 4, "t": "Şart kipi -ks-: teeksin, oleksin", "file": null},
+    {"n": 14, "m": 4, "t": "Karşılaştırma: suurem, kõige suurem", "file": null},
+    {"n": 15, "m": 4, "t": "Şahıssız / edilgen: tehakse, tehti", "file": null},
+    {"n": 16, "m": 4, "t": "Sıfat-fiiller: -v, -nud, -tav, -tud", "file": null},
+    {"n": 17, "m": 5, "t": "Türetme 1: -ja (-ci), -mine (-me), -la (yer: haigla = hastane)", "file": null},
+    {"n": 18, "m": 5, "t": "Türetme 2: -ne, -lik, -tu (-siz: töötu = işsiz)", "file": null},
+    {"n": 19, "m": 5, "t": "Birleşik kelimeler: raamatukogu = kitap toplamı = kütüphane", "file": null},
+    {"n": 20, "m": 5, "t": "Fiil + parçacık: ära minema, läbi lugema", "file": null},
+    {"n": 21, "m": 6, "t": "Dolaylı anlatım -vat: Türkçedeki -miş gibi", "file": null},
+    {"n": 22, "m": 6, "t": "Gereklilik: pidama, tuleb, vaja, võib", "file": null},
+    {"n": 23, "m": 6, "t": "Yan cümleler: et, kui, sest, kuigi, mis / kes", "file": null},
+    {"n": 24, "m": 6, "t": "Kelime sırası: fiil ikinci kuralı", "file": null},
+    {"n": 25, "m": 6, "t": "Etimoloji haftası: Fince akrabalar, Almanca ve Rusça alıntılar", "file": null},
+    {"n": 26, "m": 6, "t": "Büyük harita: bütün sistem tek sayfada", "file": null}
+  ]
+}

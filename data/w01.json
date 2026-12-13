@@ -1,0 +1,153 @@
+{
+  "week": 1,
+  "title": "Eklerin mantığı",
+  "lessons": [
+    {
+      "id": "w01d1",
+      "t": "Estonca da Türkçe gibi ek takar",
+      "aha": "İki dil akraba değil, ama aynı makineyle çalışıyor: kök + ek.",
+      "sc": [
+        {"k": "txt", "h": "Türkçe: ev → evde → evden. Estonca: maja → majas → majast.", "big": "Aynı makine.", "n": "Estonca ve Türkçe akraba değil. Estoncanın yakın akrabası Fince, uzak kuzeni Macarca. Ama iki dil de 'eklemeli': kelimenin sonuna parça takar."},
+        {"k": "eq", "h": "Bir kök, beş anlam", "rows": [["maja", "s", "majas", "ev|de"], ["maja", "st", "majast", "ev|den"], ["maja", "sse", "majasse", "ev|e"], ["maja", "ga", "majaga", "ev|le"], ["maja", "ta", "majata", "ev|siz"]], "n": "'majasse' kelimesinin kısa hali de var: majja."},
+        {"k": "build", "h": "Kur: evden", "ans": ["maja", "st"], "tiles": ["maja", "s", "st", "sse"], "n": "-st = -den."},
+        {"k": "eq", "h": "Ses uyumu yok: ek hiç değişmez", "rows": [["auto", "s", "autos", "araba|da"], ["auto", "ga", "autoga", "araba|yla"], ["auto", "ta", "autota", "araba|sız"]], "n": "Türkçede -de/-da, -le/-la diye değişir. Estoncada -s hep -s, -ga hep -ga. Ezber yükün azalır."},
+        {"k": "build", "h": "Kur: arabasız", "ans": ["auto", "ta"], "tiles": ["auto", "ga", "ta", "s"], "n": "-ta = -siz. Hiç değişmez."},
+        {"k": "txt", "h": "Estoncada 14 hal var. Korkma.", "big": "14 hal = 14 ek", "n": "Türkçede 'hal' dediğimiz şey Estoncada sadece bir ek. Bu hafta en önemli 8 tanesini göreceksin. Hepsi aynı mantıkla köke takılıyor."},
+        {"k": "txt", "h": "Cinsiyet yok, artikel yok", "big": "ta = o", "n": "'ta' hem kadın hem erkek için. Türkçedeki 'o' gibi. İngilizcedeki the / a gibi artikeller de yok."}
+      ],
+      "q": [
+        {"q": "'majast' ne demek?", "o": ["evde", "evden", "eve"], "a": 1, "why": "-st = -den. İçinden çıkmak."},
+        {"q": "'Arabayla' Estonca nasıl?", "o": ["autos", "autota", "autoga"], "a": 2, "why": "-ga = -le / -la."},
+        {"q": "'ta' kimdir?", "o": ["sadece erkek", "sadece kadın", "o (kadın ya da erkek)"], "a": 2, "why": "Estoncada cinsiyet yok, tıpkı Türkçe gibi."},
+        {"q": "'majas' ne demek?", "o": ["evde", "evsiz", "evle"], "a": 0, "why": "-s = -de, içinde."},
+        {"q": "Estoncanın yakın akrabası hangisi?", "o": ["Türkçe", "Fince", "Rusça"], "a": 1, "why": "Estonca ve Fince aynı aileden. Türkçe ile sadece yapı benzer."}
+      ]
+    },
+    {
+      "id": "w01d2",
+      "t": "S harfi = içerisi",
+      "aha": "-s ile başlayan 3 ek hep 'iç' demek. Soru kelimeleri bile aynı: kus, kust.",
+      "sc": [
+        {"k": "dir", "mode": "in", "h": "Bir kutu düşün: içinde, içinden, içine", "n": "-s = içinde. -st = içinden (dışarı çıkış). -sse = içine (içeri giriş)."},
+        {"k": "eq", "h": "Şehir: linn → linna", "rows": [["linna", "s", "linnas", "şehir|de"], ["linna", "st", "linnast", "şehir|den"], ["linna", "sse", "linnasse", "şehr|e"]], "n": "Ek, 'linn' kelimesine değil 'linna' formuna takılıyor. Bunun sırrı 4. günde."},
+        {"k": "build", "h": "Kur: şehre", "ans": ["linna", "sse"], "tiles": ["linn", "linna", "s", "sse"], "n": "Ek 'linna' formuna takılır."},
+        {"k": "txt", "h": "Formül: -s + t = -st", "big": "içinde + t = içinden", "n": "'t' harfi burada 'uzaklaşma' fikrini taşır. 3. günde aynı t'yi -l + t = -lt olarak göreceksin."},
+        {"k": "ex", "h": "Aaa: soru kelimeleri de aynı", "ex": [["Kus sa elad?", "Nere|de| yaşıyorsun?  (ku|s|)"], ["Kust sa tuled?", "Nere|den| geliyorsun?  (ku|st|)"], ["Kuhu sa lähed?", "Nere|ye| gidiyorsun?"]], "n": "kus ve kust, -s ve -st eklerinin aynısını taşıyor."},
+        {"k": "ex", "h": "Gerçek cümleler", "ex": [["Ma elan Tallinnas.", "Tallinn'|de| yaşıyorum."], ["Ma tulen Türgist.", "Türkiye'|den| geliyorum."], ["Ma lähen Tallinnasse.", "Tallinn'|e| gidiyorum."]]},
+        {"k": "build", "h": "Kur: Tallinn'den", "ans": ["Tallinna", "st"], "tiles": ["Tallinna", "s", "st", "sse"], "n": "Ma tulen Tallinnast."}
+      ],
+      "q": [
+        {"q": "'Ma tulen Tartust' ne demek?", "o": ["Tartu'da yaşıyorum", "Tartu'dan geliyorum", "Tartu'ya gidiyorum"], "a": 1, "why": "-st = -den."},
+        {"q": "Hangi ek 'içine' demek?", "o": ["-s", "-st", "-sse"], "a": 2, "why": "-sse = içeri doğru hareket."},
+        {"q": "'Şehirde' Estonca nasıl?", "o": ["linnas", "linnast", "linnasse"], "a": 0, "why": "-s = içinde."},
+        {"q": "'Kust sa tuled?' ne demek?", "o": ["Nerede yaşıyorsun?", "Nereden geliyorsun?", "Nereye gidiyorsun?"], "a": 1, "why": "kust = nereden. Yine -st."},
+        {"q": "-s + t = ?", "o": ["-sse", "-st", "-ta"], "a": 1, "why": "içinde + t = içinden."}
+      ]
+    },
+    {
+      "id": "w01d3",
+      "t": "L harfi = dış yüzey, ve 'bende var'",
+      "aha": "Estoncada 'sahip olmak' fiili yok. Türkçe gibi 'bende var' der.",
+      "sc": [
+        {"k": "dir", "mode": "on", "h": "Bir masa düşün: üstünde, üstünden, üstüne", "n": "-l = üstünde / yanında. -lt = üstünden. -le = üstüne / -e (kime). Yine aynı t: -l + t = -lt."},
+        {"k": "eq", "h": "Masa: laud → laua", "rows": [["laua", "l", "laual", "masa|da"], ["laua", "lt", "laualt", "masa|dan"], ["laua", "le", "lauale", "masa|ya"]], "n": "Raamat on laual. = Kitap masada."},
+        {"k": "build", "h": "Kur: masaya", "ans": ["laua", "le"], "tiles": ["laud", "laua", "l", "le"], "n": "-le = üstüne, -e."},
+        {"k": "eq", "h": "Aaa: 'Mul on auto' = 'Bende araba var'", "rows": [["minu", "l", "mul", "ben|de"], ["sinu", "l", "sul", "sen|de"], ["tema", "l", "tal", "on|da"]], "n": "mul, sul, tal kısa formlar (uzunları: minul, sinul, temal). Estonca 'have' demez, 'bende var' der."},
+        {"k": "build", "h": "Kur: bende (uzun form)", "ans": ["minu", "l"], "tiles": ["minu", "sinu", "l", "lt"], "n": "minul, kısası mul. Mul on auto."},
+        {"k": "ex", "h": "-le ile 'kime'", "ex": [["Mul on koer.", "Ben|de| köpek var."], ["Anna mulle raamat!", "Ban|a| kitabı ver!"], ["Ma helistan sulle.", "Sen|i| ararım. (sana telefon ederim)"]]},
+        {"k": "ex", "h": "Aaa: -l zamanı da gösterir", "ex": [["esmaspäeval", "pazartesi gün|ü|"], ["hommikul", "sabah|leyin|"]], "n": "Zaman bir 'yüzey' gibi düşünülür: olay günün üstünde olur."}
+      ],
+      "q": [
+        {"q": "'Tal on koer' ne demek?", "o": ["Onun köpeği var", "Ona köpek ver", "Köpek onda değil"], "a": 0, "why": "tal = onda. 'Onda köpek var'."},
+        {"q": "'Kitap masada' nasıl?", "o": ["Raamat on lauale.", "Raamat on laual.", "Raamat on laualt."], "a": 1, "why": "-l = üstünde."},
+        {"q": "'mulle' ne demek?", "o": ["bende", "benden", "bana"], "a": 2, "why": "-le = -e (kime)."},
+        {"q": "'hommikul' ne demek?", "o": ["sabahleyin", "sabahtan", "sabaha"], "a": 0, "why": "-l zaman da gösterir."},
+        {"q": "'Sende araba var' nasıl?", "o": ["Sul on auto.", "Sulle on auto.", "Sinu on auto."], "a": 0, "why": "sul = sende."}
+      ]
+    },
+    {
+      "id": "w01d4",
+      "t": "Gizli anahtar: genitiv",
+      "aha": "Her ismin bir anahtarı var: genitiv. Eklerin çoğu bu anahtara takılır.",
+      "sc": [
+        {"k": "txt", "h": "Neden linn + s değil de linna + s?", "big": "Anahtar = genitiv", "n": "Genitiv, Türkçedeki -in hali (evin, kitabın). Estoncada eklerin çoğu bu forma takılır."},
+        {"k": "eq", "h": "Anahtarı bul, kapılar açılsın", "rows": [["raamatu", "s", "raamatus", "kitap|ta"], ["raamatu", "st", "raamatust", "kitap|tan"], ["raamatu", "ga", "raamatuga", "kitap|la"], ["raamatu", "le", "raamatule", "kitab|a"]], "n": "raamat (kitap) → anahtar: raamatu."},
+        {"k": "build", "h": "Kur: kitapla", "ans": ["raamatu", "ga"], "tiles": ["raamat", "raamatu", "ga", "ta"], "n": "Anahtar + ek."},
+        {"k": "eq", "h": "Ama anahtar tahmin edilemez", "rows": [["linn", "a", "linna", "şehrin"], ["kool", "i", "kooli", "okulun"], ["raamat", "u", "raamatu", "kitabın"], ["laud", "→", "laua", "masanın"]], "n": "Bazen bir ünlü eklenir, bazen bir harf kaybolur. Kural yok gibi görünür. Çözüm aşağıda."},
+        {"k": "txt", "h": "Çözüm: her ismi 3 formla öğren", "big": "raamat – raamatu – raamatut", "n": "1. yalın (kitap), 2. genitiv / anahtar (kitabın), 3. partitiv (yarın). Bu üçlüyü bilirsen bütün halleri üretebilirsin."},
+        {"k": "ex", "h": "Genitiv kendisi de iş görür", "ex": [["minu raamat", "ben|im| kitab|ım|"], ["linna keskus", "şehir merkez|i|"], ["eesti keel", "Eston|ca| (Estonya'nın dili)"]], "n": "Türkçedeki isim tamlaması gibi: önce sahip, sonra sahip olunan."},
+        {"k": "build", "h": "Kur: okulda", "ans": ["kooli", "s"], "tiles": ["kool", "kooli", "s", "st"], "n": "kool → anahtar kooli → koolis."},
+        {"k": "txt", "h": "Etimoloji köşesi", "big": "raamat ← gramota", "n": "'raamat' eski Rusça 'gramota' (yazı, belge) kelimesinden gelir. 'kool' ise Almanca 'Schule' ile akraba. Estonca yüzyıllarca Alman ve Rus dünyasıyla iç içe yaşadı."}
+      ],
+      "q": [
+        {"q": "kool → kooli. 'Okulda' nasıl?", "o": ["kools", "koolis", "koolist"], "a": 1, "why": "Anahtar + s: kooli + s."},
+        {"q": "'raamatuga' ne demek?", "o": ["kitapta", "kitaba", "kitapla"], "a": 2, "why": "-ga = -la."},
+        {"q": "Bir ismi nasıl öğrenmeli?", "o": ["Sadece yalın hali", "3 formuyla", "Sadece genitiv"], "a": 1, "why": "raamat – raamatu – raamatut."},
+        {"q": "laud kelimesinin anahtarı (genitiv) hangisi?", "o": ["lauda", "laua", "laudi"], "a": 1, "why": "laud → laua. d harfi kayboldu."},
+        {"q": "'eesti keel' ne demek?", "o": ["Estonya'da", "Estonca", "Estonyalılar"], "a": 1, "why": "Genitiv + isim: Estonya'nın dili."}
+      ]
+    },
+    {
+      "id": "w01d5",
+      "t": "Partitiv: parça hali",
+      "aha": "Türkçe 'iki kitap' der, 'iki kitaplar' demez. Estonca da öyle: kaks raamatut.",
+      "sc": [
+        {"k": "eq", "h": "Sayıdan sonra: tekil + partitiv", "rows": [["raamatu", "t", "raamatut", "iki kitap"], ["auto", "t", "autot", "iki araba"], ["kohv", "i", "kohvi", "iki kahve"]], "n": "kaks raamatut = iki kitap. Çoğul yok, Türkçe gibi. Bazı kelimelerde partitiv = anahtar + t."},
+        {"k": "build", "h": "Kur: iki araba (kaks ...)", "ans": ["auto", "t"], "tiles": ["auto", "t", "d", "s"], "n": "kaks autot."},
+        {"k": "txt", "h": "Partitiv = 'bir kısmı, belirsiz miktar'", "big": "Ma joon kohvi.", "n": "Kahve içiyorum. Belirsiz bir miktar: partitiv."},
+        {"k": "ex", "h": "Bitti mi, bitmedi mi?", "ex": [["Ma loen raamatut.", "Kitap okuyorum. (|süreç|, bitmedi)"], ["Ma lugesin raamatu läbi.", "Kitabı bitirdim. (|tamamı|)"]], "n": "İş bitmediyse nesne partitiv olur."},
+        {"k": "build", "h": "Kur: Ma loen ... (kitap okuyorum)", "ans": ["raamatu", "t"], "tiles": ["raamat", "raamatu", "t", "s"], "n": "Süren iş → partitiv: raamatut."},
+        {"k": "txt", "h": "Olumsuz cümlede nesne hep partitiv", "big": "Mul ei ole autot.", "n": "Arabam yok. 'auto' değil 'autot'. Olumsuzda kural basit: her zaman partitiv."}
+      ],
+      "q": [
+        {"q": "'İki kahve' nasıl?", "o": ["kaks kohv", "kaks kohvi", "kaks kohvid"], "a": 1, "why": "Sayıdan sonra tekil partitiv."},
+        {"q": "'Arabam yok' nasıl?", "o": ["Mul ei ole auto.", "Mul ei ole autot.", "Mul on autot."], "a": 1, "why": "Olumsuzda nesne partitiv."},
+        {"q": "'Ma loen raamatut' ne anlatır?", "o": ["Okuma sürüyor", "Kitap bitti", "Kitap yok"], "a": 0, "why": "Partitiv = süreç, bitmemiş."},
+        {"q": "'kaks autot' ne demek?", "o": ["iki araba", "arabalar", "arabayla"], "a": 0, "why": "Sayı + tekil partitiv."},
+        {"q": "Hangi durumda nesne her zaman partitiv?", "o": ["Olumlu cümlede", "Olumsuz cümlede", "Soru cümlesinde"], "a": 1, "why": "Olumsuzda her zaman partitiv."}
+      ]
+    },
+    {
+      "id": "w01d6",
+      "t": "Fiil makinesi",
+      "aha": "Olumsuzda kişi eki yok olur. Herkes için aynı kelime: ei ela.",
+      "sc": [
+        {"k": "eq", "h": "elama (yaşamak): kök ela-", "rows": [["ma ela", "n", "ma elan", "yaşıyor|um"], ["sa ela", "d", "sa elad", "yaşıyor|sun"], ["ta ela", "b", "ta elab", "yaşıyor"], ["me ela", "me", "me elame", "yaşıyor|uz"], ["te ela", "te", "te elate", "yaşıyor|sunuz"], ["nad ela", "vad", "nad elavad", "yaşıyor|lar"]], "n": "6 ek: -n, -d, -b, -me, -te, -vad. Bütün fiillerde aynı."},
+        {"k": "build", "h": "Kur: yaşıyoruz", "ans": ["ela", "me"], "tiles": ["ela", "me", "te", "vad"], "n": "-me = biz."},
+        {"k": "eq", "h": "Aynı makine, başka fiil: laulma (şarkı söylemek)", "rows": [["ma laula", "n", "ma laulan", "söylüyor|um"], ["ta laula", "b", "ta laulab", "söylüyor"], ["nad laula", "vad", "nad laulavad", "söylüyor|lar"]], "n": "Ekleri bir kez öğren, her fiilde kullan."},
+        {"k": "eq", "h": "Aaa: olumsuzda ek yok", "rows": [["ma", "ei", "ma ei ela", "yaşamıyorum"], ["sa", "ei", "sa ei ela", "yaşamıyorsun"], ["nad", "ei", "nad ei ela", "yaşamıyorlar"]], "n": "ei + kök. Kim olursa olsun aynı. Türkçede 6 ayrı form var, Estoncada tek form."},
+        {"k": "ex", "h": "Soru: başa 'kas' koy", "ex": [["Kas sa elad Tallinnas?", "Tallinn'de yaşıyor |mu|sun?"], ["Kas ta laulab?", "O şarkı söylüyor |mu|?"]], "n": "'kas' Türkçedeki 'mı' gibi. Ama cümlenin başına gelir."},
+        {"k": "build", "h": "Kur: yaşıyorlar", "ans": ["ela", "vad"], "tiles": ["ela", "b", "vad", "d"], "n": "-vad = onlar."},
+        {"k": "txt", "h": "Fiilin 3 anahtar formu", "big": "elama – elada – elan", "n": "İsimler gibi fiiller de 3 formla öğrenilir: -ma mastarı, -da mastarı, 'ben' formu. Bu üçünden bütün çekimler çıkar."}
+      ],
+      "q": [
+        {"q": "'nad elavad' ne demek?", "o": ["Onlar yaşıyor", "Biz yaşıyoruz", "Siz yaşıyorsunuz"], "a": 0, "why": "-vad = onlar."},
+        {"q": "'Ben yaşamıyorum' nasıl?", "o": ["ma ei elan", "ma ei ela", "ma elan ei"], "a": 1, "why": "Olumsuzda kişi eki düşer."},
+        {"q": "'Biz yaşıyoruz' nasıl?", "o": ["me elame", "me elate", "me elab"], "a": 0, "why": "-me = biz."},
+        {"q": "'ta laulab' ne demek?", "o": ["O şarkı söylüyor", "Sen şarkı söylüyorsun", "Şarkı söyle!"], "a": 0, "why": "-b = o."},
+        {"q": "'Kas' ne işe yarar?", "o": ["Olumsuz yapar", "Soru yapar", "Geçmiş zaman yapar"], "a": 1, "why": "kas = soru, Türkçedeki 'mı' gibi."}
+      ]
+    },
+    {
+      "id": "w01d7",
+      "t": "Fiil de hal eki alır",
+      "aha": "İsimlerin -s, -st, -ta ekleri fiillerde de çalışıyor. Dil tek bir sistem!",
+      "sc": [
+        {"k": "txt", "h": "-ma mastarı aslında bir yön bildirir", "big": "Ma lähen sööma.", "n": "Yemeye gidiyorum. -ma = Türkçedeki -meye. Bir şeye 'doğru' giden hareket."},
+        {"k": "eq", "h": "sööma (yemek): aynı ekler, fiilde", "rows": [["söö", "ma", "sööma", "yeme|ye"], ["söö", "mas", "söömas", "yeme|kte"], ["söö", "mast", "söömast", "yemek|ten"], ["söö", "mata", "söömata", "ye|meden"]], "n": "-s = içinde, -st = içinden, -ta = -siz. İsimlerdeki mantığın aynısı. Dilin matematiği burada!"},
+        {"k": "build", "h": "Kur: yemekte (yemek yiyor)", "ans": ["söö", "mas"], "tiles": ["söö", "ma", "mas", "mast"], "n": "Ta on söömas."},
+        {"k": "ex", "h": "Gerçek cümleler", "ex": [["Ta on söömas.", "O yemek yiyor. (yeme|kte|)"], ["Ma tulen söömast.", "Yemek|ten| geliyorum."], ["Ta läks söömata tööle.", "Ye|meden| işe gitti."]]},
+        {"k": "ex", "h": "-ma ile gelen fiiller", "ex": [["Ma pean lugema.", "Okuma|lıyım|."], ["Ma hakkan õppima.", "Öğrenme|ye| başlıyorum."]], "n": "Zorunluluk (pidama), başlamak (hakkama), gitmek (minema): hep -ma."},
+        {"k": "build", "h": "Kur: yemeden", "ans": ["söö", "mata"], "tiles": ["söö", "mata", "mas", "ta"], "n": "-mata = -meden."},
+        {"k": "txt", "h": "-da mastarı: istek ve beceri", "big": "Ma tahan lugeda.", "n": "Okumak istiyorum. 'istemek, sevmek, bilmek' gibi fiillerden sonra -da gelir."}
+      ],
+      "q": [
+        {"q": "'Ta on söömas' ne demek?", "o": ["O yemeğe gitti", "O yemek yiyor", "O yemeden çıktı"], "a": 1, "why": "-mas = yemekte, eylemin içinde."},
+        {"q": "'söömata' ne demek?", "o": ["yemeden", "yemekte", "yemeye"], "a": 0, "why": "-ta = -siz, -meden."},
+        {"q": "'Okumak istiyorum' nasıl?", "o": ["Ma tahan lugema.", "Ma tahan lugeda.", "Ma tahan loen."], "a": 1, "why": "İstemekten sonra -da mastarı."},
+        {"q": "'Ma lähen sööma' ne demek?", "o": ["Yemeye gidiyorum", "Yemekten geliyorum", "Yemek istiyorum"], "a": 0, "why": "-ma = -meye, yön."},
+        {"q": "'Okumalıyım' nasıl?", "o": ["Ma pean lugeda.", "Ma pean lugema.", "Ma pean loen."], "a": 1, "why": "pidama'dan sonra -ma mastarı."}
+      ]
+    }
+  ]
+}
