@@ -1,5 +1,5 @@
 // Bump VERSION on every release so old caches are removed.
-const VERSION = "km-v3";
+const VERSION = "km-v4";
 const CORE = [
   "./", "index.html", "css/app.css", "js/app.js", "manifest.webmanifest",
   "data/curriculum.json", "data/w01.json",

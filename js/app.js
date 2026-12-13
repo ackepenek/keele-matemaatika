@@ -230,8 +230,9 @@ document.addEventListener("keydown", e => {
 
 // ---------- version and update notice ----------
 // Bump APP_VERSION and VERSION in sw.js together on every release.
-const APP_VERSION = "v3 · 14.12.2026";
+const APP_VERSION = "v4 · 14.12.2026";
 $("ver").textContent = "Sürüm: " + APP_VERSION;
+$("vtag").textContent = APP_VERSION.split(" ")[0];
 if ("serviceWorker" in navigator) {
   const had = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) $("upd").hidden = false; });
