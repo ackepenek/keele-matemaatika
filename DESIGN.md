@@ -53,6 +53,13 @@ A special card type, shown whenever Turkish shares something with Estonian. Thre
 3. **Same word, same history:** words that went from Turkish into Estonian (via German, Russian or French): `kohv` < `kahve`, `jogurt` < `yoğurt`, `kiosk` < `köşk`, `diivan` < `divan`, `tulp` < `tülbent`. Shared roots: `suhkur` / `şeker` (Persian shakar), `tomat` / `domates`, `pank` / `banka`, `kino` / `sinema` (Greek kinema). Fun contrast: `tee` and `çay` both come from Chinese, by sea and by land.
 Etymology claims must be the commonly cited ones; mark uncertain ones or leave them out.
 
+## Content bank: "wow" facts (check each before use)
+- **Compound words as math:** `elukutse` = `elu` (life) + `kutse` (calling) = profession. `abielu` = `abi` (help) + `elu` (life) = marriage; `abielus` = "in marriage" = married (the `-s` case!). `raamatukogu` = book + collection = library.
+- **Time words, same logic as Turkish:** `tulevik` (future) from `tulema` (to come) = "the coming", like Turkish `gelecek` from `gel-`. `minevik` (past) from `minema` (to go) = "the gone", like `geçmiş` from `geç-`. `olevik` (present) from `olema` (to be).
+- **Tense formula, same order as Turkish:** stem + tense + person: `ela-si-n` = `yaşa-dı-m`. Same person endings as present; only `ta` loses `-b` (`ta elas`).
+- **No future tense:** Estonian uses the present, like Turkish "yarın gidiyorum": `Homme ma lähen.`
+- **False friends (say clearly: sound alike, no proven link):** `küünal` (candle, from Latin candela via Germanic) vs Old Turkic `kün` (sun, day): both about light, different roots. `kolima` (to move house) / `kola` (junk) vs Turkish `koli` (parcel, from Italian colli): coincidence as far as known.
+
 ## UX test plan (run in a fresh session)
 Start one review agent with this brief:
 - Serve the app (`python3 -m http.server`), open it in headless Chrome at 390x844 and 1280x800.
