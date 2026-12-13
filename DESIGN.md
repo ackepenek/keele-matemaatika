@@ -37,3 +37,19 @@ Small sizes: only the õ shape must stay readable. Maskable version keeps 20% pa
 2. Case space interactive (weeks 1 and 2).
 3. Grammar color system in CSS.
 4. Other animations, one per new week of content.
+
+## Turkish mirror principle (user request, 2026-12-14)
+The user must say "wow, is it really like this?". So every scene compares with Turkish:
+- Same idea, same slot: `maja-s` = `ev-de`, `mul on` = `bende var`, `kaks raamatut` = `iki kitap` (singular after numbers), `söö-mata` = `ye-meden`, `-vat` = `-miş`, postpositions `maja ees` = `evin önünde`.
+- Show the two words as parallel tile rows, Estonian on top, Turkish below, suffixes aligned and in the same color. Animate them snapping at the same moment.
+- Where Estonian differs from Turkish, say it plainly ("Türkçede yok!") with its own color.
+- Every lesson ends with sentence building: the user makes 1-2 real sentences from tiles (subject + verb + case word), so grammar turns into speaking.
+- Etymology and structure shown as "math": formulas like `genitiv + s = içinde`, `-s + t = -st`, with strong, short animations.
+
+## UX test plan (run in a fresh session)
+Start one review agent with this brief:
+- Serve the app (`python3 -m http.server`), open it in headless Chrome at 390x844 and 1280x800.
+- Go through week 1 day 1 to day 7 and the review day: every step, every build task, right and wrong answers.
+- Report with screenshots: confusing text, too small targets, layout breaks, missing feedback, slow or distracting animation, places where the Turkish comparison is missing or weak.
+- Output: a ranked list of fixes (must / should / nice), each with the screen and a concrete change.
+Then fix the "must" items, then build DESIGN items 1-2.
