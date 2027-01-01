@@ -60,10 +60,11 @@ test("all seven lessons, review, correct and incorrect answers, navigation and p
   const questions = new Map(week.lessons.flatMap(l => l.q.map(q => [q.q, q])));
   const builds = new Map(week.lessons.flatMap(l => l.sc.filter(s => s.k === "build").map(s => [s.h, s])));
   const counts = { end: 0, build: 0, quiz: 0, wrongBuild: 0, wrongQuiz: 0 };
-  for (let day = 0; day < 8; day++) {
-    a.click("days", "button", { d: day === 7 ? "review" : String(day) });
+  for (let day = 0; day <= week.lessons.length; day++) {
+    a.click("days", "button", { d: day === week.lessons.length ? "review" : String(day) });
     let completed = false;
-    for (let i = 0; i < 30; i++) {
+    const maxSteps = day === week.lessons.length ? 18 : week.lessons[day].sc.length + week.lessons[day].q.length + 4;
+    for (let i = 0; i < maxSteps; i++) {
       const html = a.el("sc").innerHTML;
       const title = unescape(html.match(/<h3>(.*?)<\/h3>/)[1]);
       if (title.startsWith("Bitti:")) {
@@ -103,13 +104,20 @@ test("all seven lessons, review, correct and incorrect answers, navigation and p
     }
     assert.ok(completed, "lesson or review completed");
   }
-  assert.equal(counts.end, 8);
-  assert.equal(counts.build, 19);
-  assert.equal(counts.quiz, 65); // 35 lesson + 18 warmup + 12 review
+  const nBuild = week.lessons.reduce((n, l) => n + l.sc.filter(s => s.k === "build").length, 0);
+  let nQuestions = 0, warmup = 0;
+  for (const l of week.lessons) {
+    warmup += Math.min(3, nQuestions);
+    nQuestions += l.q.length;
+  }
+  assert.equal(counts.end, week.lessons.length + 1);
+  assert.equal(counts.build, nBuild + Math.min(5, nBuild));
+  assert.equal(counts.quiz, nQuestions + warmup + Math.min(12, nQuestions));
   assert.equal(a.progress().done.length, week.lessons.length);
   const reopened = await app(JSON.stringify(a.progress()));
-  assert.match(reopened.el("lt").textContent, /tekrar günü/);
-  assert.ok(curriculum.weeks.length);
+  const next = curriculum.weeks.find(w => w.n > week.week && w.file);
+  if (next) assert.ok(reopened.el("lt").textContent.startsWith(next.n + ". hafta, 1. gün"));
+  else assert.match(reopened.el("lt").textContent, /tekrar günü/);
 });
 
 test("bad stored progress does not stop loading the first lesson", async () => {
