@@ -1,69 +1,66 @@
-# Design direction (v3 plan)
+# Design guide
 
-Goal: the app must feel Estonian, and every animation must *show the grammar rule*, not decorate it.
+Keele matemaatika explains how Estonian grammar works through short examples, visual patterns and interactive exercises. Each animation should help explain a grammar rule.
 
-## Estonian motifs
-- Flag colors: sinine blue `#0072ce`, must black, valge white.
-- Rukkilill (cornflower, national flower) blue `#3b5bdb`-ish as the second blue.
-- Suitsupääsuke (barn swallow, national bird): the mascot, name "Pääsu".
-- Folk stripes (Muhu / Kihnu skirt stripes) as progress bars and dividers.
-- Birch and bog (raba) landscape for backgrounds of the map view.
-- The letter **õ**: the most Estonian letter.
+## Visual style
 
-## Icon
-A big white **õ** on flag blue. The tilde is drawn as a flying swallow (coral or black).
-Small sizes: only the õ shape must stay readable. Maskable version keeps 20% padding.
+- Use the Estonian flag colors: blue (`#0072ce`), black and white.
+- Use cornflower blue for secondary accents.
+- The barn swallow, Pääsu, can serve as a mascot.
+- Folk patterns and natural landscapes can inspire progress indicators and backgrounds.
+- The app icon uses the letter õ and a swallow. Keep it readable at small sizes, with enough space around the maskable icon.
 
-## Color = grammar role (same everywhere)
-| Role | Color |
-|---|---|
-| stem | white tile, dark text |
-| genitive "key" form | gold tile + key mark |
-| case suffix | coral |
-| verb suffix | cornflower |
-| Turkish meaning | grey, suffix part in coral |
+Use a consistent color scheme to show the parts of a word:
 
-## Animations that teach
-1. **Case space (main feature).** A house (maja) and a table (laud). The user drags Pääsu: into the house -> `majja/majasse`, inside -> `majas`, out -> `majast`, onto the roof -> `majale`, etc. The word changes live. Rule learned by moving.
-2. **Genitive key.** The stem turns into a key; doors labeled -s, -st, -ga open only with the key form.
-3. **Consonant gradation.** Letters squeeze like a spring: `kk -> k`, `k -> g`, `t -> d`; strong and weak forms side by side.
-4. **Partitive.** A whole loaf vs a slice: total object vs partitive.
-5. **Verb machine.** Gears; the person card goes in, the suffix comes out (-n, -d, -b, -me, -te, -vad). Negative: the gear stops, all persons get `ei` + stem.
-6. **Three length degrees (välde).** Sound bars of three lengths: `sada / saada / saada` style contrast, with audio.
-7. **Etymology tree.** A birch: roots are source languages (Finnic, German, Russian, Swedish), leaves are Estonian words.
+| Grammar role | Color |
+| --- | --- |
+| Word stem | White tile with dark text |
+| Genitive form | Gold, with a key symbol |
+| Case ending | Coral |
+| Verb ending | Cornflower blue |
+| Turkish meaning | Gray, with the suffix highlighted in coral |
 
-## Order of work
-1. New icon (õ + swallow).
-2. Case space interactive (weeks 1 and 2).
-3. Grammar color system in CSS.
-4. Other animations, one per new week of content.
+## Learning approach
 
-## Turkish mirror principle (user request, 2026-12-14)
-The user must say "wow, is it really like this?". So every scene compares with Turkish:
-- Same idea, same slot: `maja-s` = `ev-de`, `mul on` = `bende var`, `kaks raamatut` = `iki kitap` (singular after numbers), `söö-mata` = `ye-meden`, `-vat` = `-miş`, postpositions `maja ees` = `evin önünde`.
-- Show the two words as parallel tile rows, Estonian on top, Turkish below, suffixes aligned and in the same color. Animate them snapping at the same moment.
-- Where Estonian differs from Turkish, say it plainly ("Türkçede yok!") with its own color.
-- Every lesson ends with sentence building: the user makes 1-2 real sentences from tiles (subject + verb + case word), so grammar turns into speaking.
-- Etymology and structure shown as "math": formulas like `genitiv + s = içinde`, `-s + t = -st`, with strong, short animations.
+Use short explanations, real examples and simple exercises. Introduce a new rule, show how it works, and give the learner a chance to practice it.
 
-## Turkish bridge cards ("Türkçede de var!")
-A special card type, shown whenever Turkish shares something with Estonian. Three kinds:
-1. **Same rule:** case suffixes, singular after numbers, `mul on` = `bende var`, no gender, no articles, `-mata` = `-meden`, `-vat` = `-miş`, postpositions.
-2. **Same suffix idea:** `-ja` = `-ci` (`õpetaja` = teacher), `-mine` = `-me/-ma` (`lugemine` = `okuma`), `-tu` = `-siz` (`töötu` = `işsiz`), `-lik` sounds like `-lik` but makes adjectives (`sõbralik` = friendly): say "same sound, other job".
-3. **Same word, same history:** words that went from Turkish into Estonian (via German, Russian or French): `kohv` < `kahve`, `jogurt` < `yoğurt`, `kiosk` < `köşk`, `diivan` < `divan`, `tulp` < `tülbent`. Shared roots: `suhkur` / `şeker` (Persian shakar), `tomat` / `domates`, `pank` / `banka`, `kino` / `sinema` (Greek kinema). Fun contrast: `tee` and `çay` both come from Chinese, by sea and by land.
-Etymology claims must be the commonly cited ones; mark uncertain ones or leave them out.
+The current lessons use Turkish explanations and Estonian examples. Compare the two languages where the comparison helps a learner understand a pattern.
 
-## Content bank: "wow" facts (check each before use)
-- **Compound words as math:** `elukutse` = `elu` (life) + `kutse` (calling) = profession. `abielu` = `abi` (help) + `elu` (life) = marriage; `abielus` = "in marriage" = married (the `-s` case!). `raamatukogu` = book + collection = library.
-- **Time words, same logic as Turkish:** `tulevik` (future) from `tulema` (to come) = "the coming", like Turkish `gelecek` from `gel-`. `minevik` (past) from `minema` (to go) = "the gone", like `geçmiş` from `geç-`. `olevik` (present) from `olema` (to be).
-- **Tense formula, same order as Turkish:** stem + tense + person: `ela-si-n` = `yaşa-dı-m`. Same person endings as present; only `ta` loses `-b` (`ta elas`).
-- **No future tense:** Estonian uses the present, like Turkish "yarın gidiyorum": `Homme ma lähen.`
-- **False friends (say clearly: sound alike, no proven link):** `küünal` (candle, from Latin candela via Germanic) vs Old Turkic `kün` (sun, day): both about light, different roots. `kolima` (to move house) / `kola` (junk) vs Turkish `koli` (parcel, from Italian colli): coincidence as far as known.
+- Show Estonian and Turkish forms side by side, such as `maja-s` and `ev-de`.
+- Use the same color for parts that play a similar role.
+- Explain differences clearly. Similar structures do not always have the same meaning or usage.
+- Use word-building and sentence-building tasks to help learners apply each rule.
+- Keep grammar formulas short, and explain when a rule has exceptions.
 
-## UX test plan (run in a fresh session)
-Start one review agent with this brief:
-- Serve the app (`python3 -m http.server`), open it in headless Chrome at 390x844 and 1280x800.
-- Go through week 1 day 1 to day 7 and the review day: every step, every build task, right and wrong answers.
-- Report with screenshots: confusing text, too small targets, layout breaks, missing feedback, slow or distracting animation, places where the Turkish comparison is missing or weak.
-- Output: a ranked list of fixes (must / should / nice), each with the screen and a concrete change.
-Then fix the "must" items, then build DESIGN items 1-2.
+## Planned features
+
+These are ideas for future lessons and interface improvements.
+
+1. **Place and movement.** Move a character into, around or away from a house or table to demonstrate location cases.
+2. **Genitive form.** Use a key symbol to explain how many case forms are built.
+3. **Consonant gradation.** Show strong and weak word forms side by side, with examples of changes in consonants.
+4. **Partitive.** Use visual examples such as a whole loaf and a slice to introduce partitive usage and explain object forms.
+5. **Verb forms.** Show the person endings and how negative forms are built.
+6. **Length degrees.** Use audio examples to demonstrate Estonian quantity and pronunciation.
+7. **Word origins.** Use a visual tree to explore word families and borrowing between languages.
+
+The next priorities are interactive location exercises, a consistent grammar color scheme and new lesson animations.
+
+## Ideas for future content
+
+- Comparisons with Turkish, such as `mul on` and `bende var`, `kaks raamatut` and `iki kitap`, and `maja ees` and `evin önünde`.
+- Word formation, including `-ja`, `-mine`, `-tu` and `-lik`.
+- Compound words, such as `elukutse`, `abielu` and `raamatukogu`.
+- Time words, including `tulevik`, `minevik` and `olevik`.
+- Verb forms and ways to express future time.
+- Word origins and words that sound similar across languages, such as `jogurt` / `yoğurt`, `kiosk` / `köşk`, and `tee` / `çay`.
+
+These topics need to be checked before being added to lessons. Verify grammar, translations and word origins with reliable sources. Mark uncertain etymology clearly or leave it out.
+
+## Usability checks
+
+- Serve the app locally and check mobile (390 × 844) and desktop (1280 × 800) layouts.
+- Complete the available lessons and review sessions, including correct and incorrect answers.
+- Check keyboard and touch interactions, readability, navigation, feedback and animations.
+- Check whether each explanation and Turkish comparison is clear.
+- Report problems with reproduction steps and screenshots when useful.
