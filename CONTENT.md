@@ -61,6 +61,7 @@ Write clear questions with one correct answer and a short explanation. Check Est
 - Check that each answer index is within the list of options.
 - Check that each word-building task has all the required tiles, including repeated tiles.
 - Open the app and complete the new lessons and review questions.
-- Add a new week file to the `CORE` list in `sw.js` if it should be available offline on first install.
+- Add every new published week file to the `CORE` list in `sw.js` so it works offline.
+- Run `node --test` from the project directory.
 
 See [DESIGN.md](DESIGN.md) for the learning and visual design approach.

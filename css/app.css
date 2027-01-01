@@ -1,9 +1,10 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#101318,#eef2f8);--mut:light-dark(#4b5563,#a9b4c4);--blue:light-dark(#0072ce,#0a4f96);--hi:light-dark(#0072ce,#7cc0ff);--line:light-dark(#e3e7ee,#24304a);--acc:#ff5a4e;--ok:#11875d;--soft:light-dark(#eef5fd,#17233a);--card:light-dark(#ffffff,#131c2e);--gx:max(16px,env(safe-area-inset-left,0px))}
 .vtag{font-size:12px;font-weight:600;opacity:.75;flex:none}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.1;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden;overscroll-behavior:none}
+h1,h2,h3{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:800;line-height:1.1;margin:0}
 button{touch-action:manipulation;font-family:inherit}
 
 /* app shell: header / scrolling main / bottom controls */
@@ -40,10 +41,10 @@ button{touch-action:manipulation;font-family:inherit}
 .rows{display:grid;gap:12px}
 .row{display:grid;grid-template-columns:auto;gap:4px;padding:10px 12px;border-radius:14px;background:var(--soft);animation:rise .45s both;animation-delay:calc(var(--i)*.3s)}
 .eqn{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.tile{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:11px;font:800 clamp(17px,4.6vw,22px) Archivo,sans-serif;background:var(--card);border:2px solid var(--line);color:var(--ink)}
+.tile{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:11px;font:800 clamp(17px,4.6vw,22px) system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--card);border:2px solid var(--line);color:var(--ink)}
 .tile.sx{background:var(--acc);border-color:var(--acc);color:#fff;animation:snap .55s both;animation-delay:calc(var(--i)*.3s + .2s)}
 .tile.rs{background:var(--blue);border-color:var(--blue);color:#fff;cursor:pointer;animation:glow .45s both;animation-delay:calc(var(--i)*.3s + .5s)}
-.op{font:800 18px Archivo,sans-serif;color:var(--mut)}
+.op{font:800 18px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--mut)}
 .tr{color:var(--mut);font-size:16px}
 .tr b,.ex b,.why b{color:var(--acc)}
 @media(min-width:640px){.row{grid-template-columns:auto 1fr;align-items:center;gap:12px}}
@@ -51,12 +52,12 @@ button{touch-action:manipulation;font-family:inherit}
 .ex{display:grid;gap:10px}
 .ex>div{display:grid;gap:2px;padding:12px 14px;border-radius:14px;background:var(--soft);animation:rise .45s both;animation-delay:calc(var(--i)*.3s)}
 .et{cursor:pointer}
-.ex .et{font:800 clamp(18px,4.8vw,22px) Archivo,sans-serif}
+.ex .et{font:800 clamp(18px,4.8vw,22px) system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .ex span:last-child{color:var(--mut)}
-.big{font:800 clamp(26px,7.5vw,42px)/1.1 Archivo,sans-serif;color:var(--hi)}
+.big{font:800 clamp(26px,7.5vw,42px)/1.1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--hi)}
 svg.dg{width:100%;max-width:520px;height:auto}
 svg.dg .ar{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1s forwards}
-svg.dg text{font:800 22px Archivo,sans-serif}
+svg.dg text{font:800 22px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 
 /* build task */
 .slot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:64px;padding:8px;border:2px dashed var(--line);border-radius:14px}
@@ -89,7 +90,7 @@ button:focus-visible,.et:focus-visible,.rs:focus-visible{outline:3px solid #ffb4
 .mo h3{font-size:19px;margin-bottom:2px}
 .mo .lv{color:var(--mut);font-size:14px;margin-bottom:8px}
 .wk{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
-.wk b{font:800 15px Archivo,sans-serif;color:var(--hi)}
+.wk b{font:800 15px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--hi)}
 .wk small{display:block;color:var(--mut);font-size:13px}
 .wk.ready{cursor:pointer}
 .wk.ready b{color:var(--acc)}

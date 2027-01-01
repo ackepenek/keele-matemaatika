@@ -1,10 +1,12 @@
 <!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; worker-src 'self'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Estoncanın matematiği</title>
-<meta name="description" content="Günde 10 dakika: Estonca gramerini bir sistem olarak, animasyonlarla öğren. A1'den B2'ye 26 hafta.">
+<meta name="description" content="Estonca dilbilgisinin temellerini kısa dersler, görsel anlatımlar ve alıştırmalarla öğren.">
 <meta name="theme-color" content="#0072ce">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,8 +15,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
@@ -40,9 +40,9 @@
  <main class="main" id="vMap" hidden>
   <div class="inner map">
    <h2>6 aylık harita</h2>
-   <p class="note">A1'den B2'ye dilin sistemi. Kırmızı haftalar hazır, diğerleri sırayla eklenecek.</p>
+   <p class="note">Hazır haftalar kırmızıyla gösterilir. Diğer haftalar planlanıyor.</p>
    <div class="months" id="months"></div>
-   <p class="note small">Estonca örnekler dikkatle hazırlandı, ama bir öğretmenle veya Keeletee ile kontrol etmen iyi olur. Ses, cihazın Estonca sesini kullanır (Edge'de ve çoğu Android cihazda var). İlerlemen bu cihazda saklanır.</p>
+   <p class="note small">Estonca örnekleri güvenilir dil kaynaklarından da kontrol edebilirsin. Ses için cihazında Estonca bir tarayıcı sesi bulunmalıdır. İlerlemen bu tarayıcıda saklanır.</p>
    <p class="note small" id="ver"></p>
   </div>
  </main>

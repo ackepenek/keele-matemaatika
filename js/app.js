@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 // Estonian grammar "math" app. Static, no build step.
 {
 const $ = id => document.getElementById(id);
@@ -9,7 +10,14 @@ const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i-
 // ---------- progress ----------
 const KEY = "km2";
 let P = { done: [], wrong: {} };
-try { P = Object.assign(P, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+  if (Array.isArray(saved?.done)) P.done = saved.done.filter(id => typeof id === "string");
+  if (saved?.wrong && typeof saved.wrong === "object" && !Array.isArray(saved.wrong)) {
+    P.wrong = Object.fromEntries(Object.entries(saved.wrong).filter(([key, count]) =>
+      /^[a-zA-Z0-9_-]+:\d+$/.test(key) && Number.isSafeInteger(count) && count > 0));
+  }
+} catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
 
 // ---------- data ----------
@@ -190,6 +198,10 @@ const showView = v => {
 };
 $("mapb").addEventListener("click", () => showView($("vMap").hidden ? "map" : "lesson"));
 $("months").addEventListener("click", e => { const w = e.target.closest("[data-w]"); if (w) open(+w.dataset.w, 0); });
+$("months").addEventListener("keydown", e => {
+  const w = e.target.closest("[data-w]");
+  if (w && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(+w.dataset.w, 0); }
+});
 
 // swipe left / right on the lesson
 let tx = null, ty = 0;
@@ -230,7 +242,7 @@ document.addEventListener("keydown", e => {
 
 // ---------- version and update notice ----------
 // Bump APP_VERSION and VERSION in sw.js together on every release.
-const APP_VERSION = "v4 · 14.12.2026";
+const APP_VERSION = "v5 · 01.01.2027";
 $("ver").textContent = "Sürüm: " + APP_VERSION;
 $("vtag").textContent = APP_VERSION.split(" ")[0];
 if ("serviceWorker" in navigator) {
