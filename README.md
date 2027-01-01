@@ -1,61 +1,49 @@
-# Keele matemaatika (Estoncanın matematiği)
+# Keele matemaatika
 
-A small PWA that teaches the *system* of Estonian grammar to Turkish speakers.
-10 minutes a day, 26 weeks, A1 to B2. Only grammar and word building, no vocabulary drills.
+Keele matemaatika is a simple web app for learning Estonian grammar. It helps learners understand how words, suffixes and sentences work through short lessons and interactive exercises.
 
-Each lesson has:
-- a warm-up: 3 questions from older lessons (wrong answers come back more often),
-- animated scenes: suffix tiles snap onto word stems, case diagrams, example sentences,
-- "build it" tasks: tap the pieces to build a word,
-- a 5-question quiz and the "aha" of the day.
+The current lessons use Turkish explanations and Estonian examples. The goal is to make the basics of Estonian easier to understand.
 
-Every week also has a review day.
+## Features
 
-Estonian audio uses the browser's speech voice (`et-EE`). Edge and most Android phones have one; many Chrome desktop installs do not.
+- Short grammar lessons with visual explanations
+- Interactive word-building exercises
+- Quizzes and review questions
+- Estonian pronunciation when a suitable browser voice is available
+- Offline access after the first visit
+- Progress saved in the browser
+
+## Project status
+
+The first week contains 7 lessons. Another 25 weeks are planned, covering topics from beginner to more advanced grammar.
 
 ## Run locally
 
-No build step. Any static server works:
+The app uses HTML, CSS and JavaScript. No build step is needed.
+
+From the project directory, start a local server:
 
 ```sh
 python3 -m http.server 8000
-# open http://localhost:8000
 ```
 
-## Deploy to Cloudflare Pages
+Open [http://localhost:8000](http://localhost:8000) in your browser.
 
-Option A, from GitHub:
-1. Cloudflare dashboard -> Workers & Pages -> Create -> Pages -> Connect to Git.
-2. Pick this repo.
-3. Framework preset: `None`. Build command: empty. Build output directory: `/`.
-4. Deploy. Every push to `main` deploys again.
+## Deployment
 
-Option B, from your machine:
+The app can be hosted on any static web hosting service. For Cloudflare Pages, use the repository root as the output directory with no build command.
 
-```sh
-npx wrangler pages deploy . --project-name keele-matemaatika
-```
+## Project structure
 
-`_headers` makes sure `sw.js` and `data/*` are not cached too long by the CDN.
+- `index.html` — main page
+- `css/` — styles
+- `js/` — app logic
+- `data/` — curriculum and lesson content
+- `icons/` — app icons
+- `sw.js` and `manifest.webmanifest` — offline support and app installation
 
-## Release checklist
+## Contributing
 
-- Bump `VERSION` in `sw.js`, or users keep the old cached files.
-- Add new week files to the `CORE` list in `sw.js` if they must work offline on first install.
+Contributions are welcome. You can help by reporting mistakes, improving explanations, adding examples or improving the app.
 
-## Add a new week
-
-See [CONTENT.md](CONTENT.md).
-
-## Project layout
-
-```
-index.html            page shell
-css/app.css           styles (light and dark)
-js/app.js             app logic, progress in localStorage (key "km2")
-data/curriculum.json  26-week map; "file" is null until the week is written
-data/wNN.json         lessons of one week
-sw.js                 service worker (offline cache)
-manifest.webmanifest  PWA manifest
-icons/                app icons
-```
+See [CONTENT.md](CONTENT.md) for the lesson format. When releasing updates, bump the cache version in `sw.js` and include new lesson files in the offline cache.
