@@ -47,3 +47,9 @@ The app can be hosted on any static web hosting service. For Cloudflare Pages, u
 Contributions are welcome. You can help by reporting mistakes, improving explanations, adding examples or improving the app.
 
 See [CONTENT.md](CONTENT.md) for the lesson format. When releasing updates, bump the cache version in `sw.js` and include new lesson files in the offline cache.
+
+## License
+
+The original source code, lesson content, documentation, icons and artwork in Keele matemaatika are licensed under the [GNU General Public License, version 3](LICENSE) (GPL-3.0-only).
+
+Any third-party material remains subject to its own license terms.
